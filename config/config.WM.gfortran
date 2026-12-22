@@ -2,6 +2,7 @@ CPP     = /lib/cpp -traditional -ffreestanding
 
 ifdef SOLPS_DEBUG
 FFLAGS  = -C -Wall -fbounds-check -fbacktrace
+endif
 
 DBLPAD  =
 
