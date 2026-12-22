@@ -6,7 +6,7 @@ endif
 
 CPP        = /lib/cpp -traditional -ffreestanding
 
-FFLAGS     = -module ${OBJDIR}
+FFLAGS     =
 ifdef SOLPS_DEBUG
 FFLAGS    += -warn all -check noarg_temp_created -warn notruncated_source -warn nounused -p -gen-interfaces -warn interfaces
 LDFLAGS    =

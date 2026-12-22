@@ -20,7 +20,11 @@ endif
 
 DBLPAD    =
 
+ifdef COMPILER_REDEF
+COMPILE   = ${FC} -c ${FFLAGS} -J${OBJDIR}
+else
 COMPILE   = ${FC} -c ${FFLAGS} -module ${OBJDIR}
+endif
 
 LDLIBS    = ${LD_MSCL}
 LDFLAGS  += ${LD_NCARG}
@@ -29,11 +33,7 @@ ifeq ($(shell test ${COMPILER_MAJOR_VERSION} -le 12; echo $$?),0)
 LDFLAGS  += -i_dynamic
 endif
 
-ifdef COMPILER_REDEF
-INCMOD  = -B
-else
 INCMOD  = -I
-endif
 
 #!!!Local Variables:
 #!!! mode: Makefile
